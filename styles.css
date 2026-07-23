@@ -1,0 +1,625 @@
+/* =========================
+   Font
+========================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700&display=swap");
+
+/* =========================
+   Variables
+========================= */
+
+:root {
+  --almost-white: hsl(0, 0%, 98%);
+  --medium-gray: hsl(0, 0%, 41%);
+  --almost-black: hsl(0, 0%, 8%);
+  --white: #ffffff;
+  --overlay-color: rgba(0, 0, 0, 0.6);
+  --shadow: 0 10px 35px rgba(0, 0, 0, 0.14);
+}
+
+/* =========================
+   Reset
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--almost-white);
+  color: var(--almost-black);
+  font-family: "Epilogue", sans-serif;
+  font-size: 18px;
+  overflow-x: hidden;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================
+   Header
+========================= */
+
+.header {
+  width: 100%;
+  padding: 22px 40px;
+  position: relative;
+  z-index: 100;
+}
+
+.header-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.logo-link {
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 84px;
+  height: auto;
+}
+
+.desktop-navigation {
+  margin-left: 60px;
+}
+
+.navigation-list {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navigation-item {
+  position: relative;
+}
+
+.nav-link,
+.simple-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--medium-gray);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.simple-nav-link:hover,
+.simple-nav-link:focus-visible {
+  color: var(--almost-black);
+}
+
+.arrow-icon {
+  width: 10px;
+  transition: transform 0.25s ease;
+}
+
+.nav-link.link-open .arrow-icon {
+  transform: rotate(180deg);
+}
+
+/* =========================
+   Dropdown
+========================= */
+
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 22px);
+  min-width: 150px;
+  padding: 22px;
+  background-color: var(--white);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nav-link.link-open + .dropdown-list {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.features-dropdown {
+  right: 0;
+}
+
+.company-dropdown {
+  left: 0;
+  min-width: 120px;
+}
+
+.dropdown-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--medium-gray);
+  font-size: 14px;
+}
+
+.dropdown-link:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+.dropdown-link img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.dropdown-link a {
+  transition: color 0.25s ease;
+}
+
+.dropdown-link a:hover,
+.dropdown-link a:focus-visible {
+  color: var(--almost-black);
+}
+
+/* =========================
+   Registration Buttons
+========================= */
+
+.registration {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.login-button,
+.register-button {
+  color: var(--medium-gray);
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.login-button:hover,
+.login-button:focus-visible {
+  color: var(--almost-black);
+}
+
+.register-button {
+  min-width: 105px;
+  padding: 12px 18px;
+  border: 2px solid var(--medium-gray);
+  border-radius: 14px;
+}
+
+.register-button:hover,
+.register-button:focus-visible {
+  color: var(--almost-black);
+  border-color: var(--almost-black);
+}
+
+/* =========================
+   Mobile Controls
+========================= */
+
+.open-menu {
+  display: none;
+  margin-left: auto;
+  position: relative;
+  z-index: 102;
+}
+
+.open-menu img {
+  width: 32px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--overlay-color);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.overlay.menu-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mobile-menu {
+  width: min(64vw, 330px);
+  min-height: 100vh;
+  padding: 24px;
+  background-color: var(--almost-white);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+.overlay.menu-active .mobile-menu {
+  transform: translateX(0);
+}
+
+.close-menu {
+  display: block;
+  margin-left: auto;
+  margin-bottom: 35px;
+}
+
+.close-menu img {
+  width: 26px;
+}
+
+.mobile-navigation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mobile-navigation-item {
+  width: 100%;
+}
+
+.mobile-nav-link {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.mobile-dropdown-list {
+  position: static;
+  min-width: 100%;
+  padding: 0 0 0 24px;
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+  max-height: 0;
+  overflow: hidden;
+  transform: none;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    padding-top 0.3s ease;
+}
+
+.mobile-nav-link.link-open + .mobile-dropdown-list {
+  max-height: 260px;
+  padding-top: 24px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.company-mobile {
+  max-height: 0;
+}
+
+.mobile-nav-link.link-open + .company-mobile {
+  max-height: 180px;
+}
+
+.mobile-registration {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mobile-registration .login-button {
+  padding: 10px;
+}
+
+.mobile-registration .register-button {
+  width: 100%;
+}
+
+/* =========================
+   Main Content
+========================= */
+
+.main-content {
+  padding: 45px 40px 60px;
+}
+
+.hero-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(380px, 0.95fr);
+  align-items: end;
+  gap: 100px;
+}
+
+.hero-picture {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+}
+
+.text-content {
+  grid-column: 1;
+  grid-row: 1;
+  padding-bottom: 10px;
+}
+
+.text-content h1 {
+  max-width: 570px;
+  margin-bottom: 48px;
+  color: var(--almost-black);
+  font-size: clamp(55px, 6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -3px;
+}
+
+.text-content p {
+  max-width: 480px;
+  margin-bottom: 48px;
+  color: var(--medium-gray);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.learn-more-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 165px;
+  padding: 16px 24px;
+  border: 2px solid var(--almost-black);
+  border-radius: 15px;
+  background-color: var(--almost-black);
+  color: var(--almost-white);
+  font-size: 17px;
+  font-weight: 700;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.learn-more-button:hover,
+.learn-more-button:focus-visible {
+  background-color: transparent;
+  color: var(--almost-black);
+}
+
+.clients {
+  margin-top: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.clients img {
+  width: auto;
+  max-width: 115px;
+  max-height: 36px;
+  object-fit: contain;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.footer {
+  padding: 20px;
+  text-align: center;
+}
+
+.attribution {
+  color: var(--medium-gray);
+  font-size: 12px;
+}
+
+.attribution a {
+  color: var(--almost-black);
+  font-weight: 700;
+}
+
+.attribution a:hover,
+.attribution a:focus-visible {
+  text-decoration: underline;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 1050px) {
+  .header {
+    padding-inline: 24px;
+  }
+
+  .desktop-navigation {
+    margin-left: 35px;
+  }
+
+  .navigation-list {
+    gap: 22px;
+  }
+
+  .registration {
+    gap: 15px;
+  }
+
+  .hero-container {
+    gap: 50px;
+  }
+
+  .text-content h1 {
+    font-size: 58px;
+  }
+
+  .clients {
+    margin-top: 70px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  .header {
+    padding: 21px 16px;
+  }
+
+  .logo {
+    width: 87px;
+  }
+
+  .desktop-navigation,
+  .registration {
+    display: none;
+  }
+
+  .open-menu {
+    display: block;
+  }
+
+  .main-content {
+    padding: 0 0 45px;
+  }
+
+  .hero-container {
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-picture {
+    width: 100%;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-height: none;
+    object-fit: cover;
+  }
+
+  .text-content {
+    width: 100%;
+    padding: 46px 16px 0;
+    text-align: center;
+  }
+
+  .text-content h1 {
+    max-width: none;
+    margin-bottom: 22px;
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+  }
+
+  .text-content p {
+    max-width: 500px;
+    margin: 0 auto 26px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .learn-more-button {
+    min-width: 138px;
+    padding: 13px 20px;
+    font-size: 15px;
+  }
+
+  .clients {
+    width: 100%;
+    margin-top: 48px;
+    gap: 18px;
+  }
+
+  .clients img {
+    max-width: 20%;
+    max-height: 27px;
+  }
+
+  .footer {
+    padding-top: 10px;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 420px) {
+  .mobile-menu {
+    width: 68vw;
+    padding: 22px;
+  }
+
+  .text-content {
+    padding-inline: 14px;
+  }
+
+  .clients {
+    gap: 12px;
+  }
+
+  .clients img {
+    max-width: 22%;
+  }
+}

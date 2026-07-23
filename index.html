@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Snap remote work landing page"
+    />
+
+    <title>Snap | Make Remote Work</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="#" class="logo-link" aria-label="Snap home">
+          <img
+            src="./assets/images/logo.svg"
+            alt="snap's logo"
+            class="logo"
+          />
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-navigation" aria-label="Main navigation">
+          <ul class="navigation-list">
+            <!-- Features Dropdown -->
+            <li class="navigation-item dropdown">
+              <button
+                type="button"
+                class="nav-link"
+                aria-expanded="false"
+                aria-controls="features-dropdown"
+              >
+                <span>Features</span>
+
+                <img
+                  src="./assets/images/icon-arrow-down.svg"
+                  alt=""
+                  class="arrow-icon"
+                />
+              </button>
+
+              <ul
+                class="dropdown-list features-dropdown"
+                id="features-dropdown"
+              >
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-todo.svg"
+                    alt=""
+                  />
+
+                  <a href="#todo-list" aria-label="todo-list">
+                    Todo List
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-calendar.svg"
+                    alt=""
+                  />
+
+                  <a href="#calendar" aria-label="calendar">
+                    Calendar
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-reminders.svg"
+                    alt=""
+                  />
+
+                  <a href="#reminders" aria-label="reminders">
+                    Reminders
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-planning.svg"
+                    alt=""
+                  />
+
+                  <a href="#planning" aria-label="planning">
+                    Planning
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Company Dropdown -->
+            <li class="navigation-item dropdown">
+              <button
+                type="button"
+                class="nav-link"
+                aria-expanded="false"
+                aria-controls="company-dropdown"
+              >
+                <span>Company</span>
+
+                <img
+                  src="./assets/images/icon-arrow-down.svg"
+                  alt=""
+                  class="arrow-icon"
+                />
+              </button>
+
+              <ul
+                class="dropdown-list company-dropdown"
+                id="company-dropdown"
+              >
+                <li class="dropdown-link">
+                  <a href="#history" aria-label="history">
+                    History
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <a href="#our-team" aria-label="our-team">
+                    Our Team
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <a href="#blog" aria-label="blog">
+                    Blog
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="navigation-item">
+              <a href="#careers" class="simple-nav-link">
+                Careers
+              </a>
+            </li>
+
+            <li class="navigation-item">
+              <a href="#about" class="simple-nav-link">
+                About
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Desktop Registration Buttons -->
+        <div class="registration">
+          <button type="button" class="login-button">
+            Login
+          </button>
+
+          <button type="button" class="register-button">
+            Register
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="open-menu"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <img
+            src="./assets/images/icon-menu.svg"
+            alt=""
+          />
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Overlay -->
+    <div class="overlay" aria-hidden="true">
+      <aside class="mobile-menu">
+        <button
+          type="button"
+          class="close-menu"
+          aria-label="Close navigation menu"
+        >
+          <img
+            src="./assets/images/icon-close-menu.svg"
+            alt=""
+          />
+        </button>
+
+        <nav class="mobile-navigation" aria-label="Mobile navigation">
+          <ul class="mobile-navigation-list">
+            <!-- Mobile Features -->
+            <li class="mobile-navigation-item dropdown">
+              <button
+                type="button"
+                class="nav-link mobile-nav-link"
+                aria-expanded="false"
+              >
+                <span>Features</span>
+
+                <img
+                  src="./assets/images/icon-arrow-down.svg"
+                  alt=""
+                  class="arrow-icon"
+                />
+              </button>
+
+              <ul class="dropdown-list mobile-dropdown-list">
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-todo.svg"
+                    alt=""
+                  />
+
+                  <a href="#todo-list" aria-label="todo-list">
+                    Todo List
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-calendar.svg"
+                    alt=""
+                  />
+
+                  <a href="#calendar" aria-label="calendar">
+                    Calendar
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-reminders.svg"
+                    alt=""
+                  />
+
+                  <a href="#reminders" aria-label="reminders">
+                    Reminders
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <img
+                    src="./assets/images/icon-planning.svg"
+                    alt=""
+                  />
+
+                  <a href="#planning" aria-label="planning">
+                    Planning
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- Mobile Company -->
+            <li class="mobile-navigation-item dropdown">
+              <button
+                type="button"
+                class="nav-link mobile-nav-link"
+                aria-expanded="false"
+              >
+                <span>Company</span>
+
+                <img
+                  src="./assets/images/icon-arrow-down.svg"
+                  alt=""
+                  class="arrow-icon"
+                />
+              </button>
+
+              <ul class="dropdown-list mobile-dropdown-list company-mobile">
+                <li class="dropdown-link">
+                  <a href="#history" aria-label="history">
+                    History
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <a href="#our-team" aria-label="our-team">
+                    Our Team
+                  </a>
+                </li>
+
+                <li class="dropdown-link">
+                  <a href="#blog" aria-label="blog">
+                    Blog
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="mobile-navigation-item">
+              <a href="#careers" class="simple-nav-link">
+                Careers
+              </a>
+            </li>
+
+            <li class="mobile-navigation-item">
+              <a href="#about" class="simple-nav-link">
+                About
+              </a>
+            </li>
+          </ul>
+
+          <div class="mobile-registration">
+            <button type="button" class="login-button">
+              Login
+            </button>
+
+            <button type="button" class="register-button">
+              Register
+            </button>
+          </div>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="hero-container">
+        <!-- Hero Image -->
+        <picture class="hero-picture">
+          <source
+            media="(min-width: 769px)"
+            srcset="./assets/images/image-hero-desktop.png"
+          />
+
+          <img
+            src="./assets/images/image-hero-mobile.png"
+            alt="Person working remotely with a laptop"
+            class="hero-image"
+          />
+        </picture>
+
+        <!-- Text Content -->
+        <section class="text-content">
+          <h1>Make remote work</h1>
+
+          <p>
+            Get your team in sync, no matter your location.
+            Streamline processes, create team rituals, and watch
+            productivity soar.
+          </p>
+
+          <a href="#learn-more" class="learn-more-button">
+            Learn more
+          </a>
+
+          <!-- Client Logos -->
+          <div class="clients" aria-label="Our clients">
+            <img
+              src="./assets/images/client-databiz.svg"
+              alt="Databiz"
+            />
+
+            <img
+              src="./assets/images/client-audiophile.svg"
+              alt="Audiophile"
+            />
+
+            <img
+              src="./assets/images/client-meet.svg"
+              alt="Meet"
+            />
+
+            <img
+              src="./assets/images/client-maker.svg"
+              alt="Maker"
+            />
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="attribution">
+        Challenge by
+        <a
+          href="https://crio.do"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Crio.Do
+        </a>.
+
+        Coded by
+        <a href="#" aria-label="Developer profile">
+          Ram Avtar
+        </a>.
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
